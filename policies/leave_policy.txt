@@ -1,0 +1,33 @@
+# NovaTech Solutions – Employee Leave Policy
+
+**Company:** NovaTech Solutions (Fictional Company)
+
+**Policy ID:** HR-001
+
+**1. Casual Leave**
+- Every employee is entitled to 12 days of casual leave per calendar year.
+- Casual leave may be used for personal matters or unforeseen circumstances.
+- Employees should submit a leave request at least 2 working days in advance whenever possible.
+- Casual leave requires approval from the employee's reporting manager.
+
+**2. Sick Leave**
+- Employees are entitled to 10 days of sick leave per calendar year.
+- Employees may be asked to provide a medical certificate for sick leave exceeding 2 consecutive working days.
+- Employees should inform their reporting manager when taking sick leave.
+
+**3. Annual Leave**
+- Employees are entitled to 15 days of annual leave per calendar year.
+- Annual leave should be requested at least 7 working days in advance.
+- Approval depends on team availability and workload.
+
+**4. Leave Approval**
+- All leave requests must be submitted through the company's designated leave application system.
+- Reporting managers are responsible for approving or rejecting requests.
+- Employees should not assume leave is approved until confirmation is received.
+
+**5. Unused Leave**
+- Unused casual leave expires at the end of the calendar year.
+- Unused annual leave may be carried forward up to 5 days into the next calendar year.
+- Sick leave cannot be carried forward.
+
+**Important:** This is a fictional policy document created exclusively for a chatbot demonstration.

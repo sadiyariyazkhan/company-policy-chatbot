@@ -1,0 +1,30 @@
+# NovaTech Solutions – Employee Attendance Policy
+
+**Company:** NovaTech Solutions (Fictional Company)
+
+**Policy ID:** HR-002
+
+**1. Working Hours**
+- Standard working hours are 9:00 AM to 6:00 PM, Monday to Friday.
+- Employees are entitled to a one-hour lunch break.
+- Employees are expected to complete 8 working hours per day.
+
+**2. Late Arrivals**
+- Employees arriving after 9:15 AM are considered late.
+- Employees should inform their reporting manager if they expect to arrive late.
+- Repeated late arrivals may result in a discussion with HR.
+
+**3. Attendance Recording**
+- Employees must record their attendance using the company's designated attendance system.
+- Employees are responsible for ensuring their attendance records are accurate.
+- Any attendance discrepancies should be reported to HR within 2 working days.
+
+**4. Absence**
+- Employees who cannot attend work must inform their reporting manager as soon as possible.
+- Unapproved absences may be referred to HR for review.
+
+**5. Weekend Policy**
+- Saturday and Sunday are regular weekly holidays.
+- Weekend work requires prior manager approval.
+
+**Important:** This is a fictional policy document created exclusively for a chatbot demonstration.

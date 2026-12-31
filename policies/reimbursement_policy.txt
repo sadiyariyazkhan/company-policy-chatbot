@@ -1,0 +1,31 @@
+# NovaTech Solutions – Employee Reimbursement Policy
+
+**Company:** NovaTech Solutions (Fictional Company)
+
+**Policy ID:** FIN-001
+
+**1. Travel Expenses**
+- Employees may claim reimbursement for approved business travel expenses.
+- Travel must be approved by the reporting manager before booking.
+- Employees must submit valid travel receipts.
+
+**2. Meal Expenses**
+- Employees can claim up to ₹500 per day for meals during approved business travel.
+- Meal claims must include valid receipts.
+- Personal meal expenses outside approved business travel are not reimbursable.
+
+**3. Internet Expenses**
+- Employees working remotely may claim up to ₹1,000 per month for internet expenses.
+- An internet bill or payment receipt must be submitted.
+- Reimbursement requires manager approval.
+
+**4. Submission Process**
+- Reimbursement requests must be submitted within 30 calendar days of the expense.
+- Employees must attach supporting receipts.
+- Finance will review eligible claims.
+
+**5. Processing Time**
+- Approved reimbursement claims are normally processed within 10 working days.
+- Incomplete claims may be returned for additional information.
+
+**Important:** This is a fictional policy document created exclusively for a chatbot demonstration.

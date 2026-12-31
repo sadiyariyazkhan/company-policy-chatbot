@@ -1,0 +1,32 @@
+# NovaTech Solutions – Remote Work Policy
+
+**Company:** NovaTech Solutions (Fictional Company)
+
+**Policy ID:** HR-003
+
+**1. Work From Home Eligibility**
+- Employees who have completed at least 3 months with the company are eligible to request remote work.
+- Employees may request up to 2 work-from-home days per week.
+- Remote work eligibility does not guarantee automatic approval.
+
+**2. Approval Process**
+- Employees must submit remote work requests at least 1 working day in advance.
+- Requests must be approved by the reporting manager.
+- Managers may reject requests based on business requirements.
+
+**3. Availability**
+- Employees working remotely must remain available during standard working hours (9:00 AM to 6:00 PM).
+- Employees must attend scheduled virtual meetings.
+- Employees must respond to work-related communication during working hours.
+
+**4. Equipment and Internet**
+- Employees are responsible for maintaining a stable internet connection.
+- Company-provided equipment must be used responsibly.
+- Any equipment issue must be reported to the IT department.
+
+**5. Data Security**
+- Employees must not share company files with unauthorized individuals.
+- Confidential company information must only be accessed through approved systems.
+- Employees must follow the company's security guidelines while working remotely.
+
+**Important:** This is a fictional policy document created exclusively for a chatbot demonstration.
