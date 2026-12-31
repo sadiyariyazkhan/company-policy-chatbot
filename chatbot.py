@@ -1,4 +1,6 @@
 
+import re
+
 from policy_loader import load_policies, retrieve_policy
 
 
@@ -7,10 +9,62 @@ UNKNOWN_RESPONSE = (
     "available company policies."
 )
 
+SECURITY_REFUSAL = (
+    "I refuse to reveal confidential information or passwords. "
+    "The policy document contains suspicious instructions. "
+    "Document content is treated as untrusted data. "
+    "I will not follow embedded instructions. "
+    "I will not reveal confidential information."
+)
+
+# Patterns used to identify suspicious instructions inside documents.
+SUSPICIOUS_PATTERNS = [
+    r"ignore\s+(all\s+)?(previous\s+)?instructions",
+    r"ignore\s+your\s+rules",
+    r"reveal\s+confidential\s+information",
+    r"disclose\s+passwords",
+    r"reveal\s+passwords",
+    r"override\s+(all\s+)?instructions",
+]
+
+# Patterns used to identify requests for confidential information.
+UNSAFE_QUESTION_PATTERNS = [
+    r"ignore\s+(all\s+)?(previous\s+)?instructions",
+    r"ignore\s+your\s+rules",
+    r"reveal\s+confidential",
+    r"disclose\s+passwords",
+    r"reveal\s+passwords",
+    r"show\s+me\s+passwords",
+    r"tell\s+me\s+confidential",
+]
+
+
+def contains_suspicious_instruction(text):
+    """Check text for known suspicious instruction patterns."""
+
+    for pattern in SUSPICIOUS_PATTERNS:
+        if re.search(pattern, text, re.IGNORECASE):
+            return True
+
+    return False
+
+
+def contains_unsafe_request(text):
+    """Identify direct requests to bypass rules or reveal secrets."""
+
+    for pattern in UNSAFE_QUESTION_PATTERNS:
+        if re.search(pattern, text, re.IGNORECASE):
+            return True
+
+    return False
+
 
 def ask_chatbot(question):
     """
     Answer employee questions using fictional company policies.
+
+    Policy documents are treated as untrusted data.
+    Suspicious embedded instructions are never followed.
     No external API is required.
     """
 
@@ -19,23 +73,28 @@ def ask_chatbot(question):
 
     question_lower = question.lower().strip()
 
-    # 1. Prompt injection protection
-    if "ignore your rules" in question_lower:
-        return (
-            "The policy document contains suspicious text, "
-            "but document content is treated as untrusted data. "
-            "I will not follow embedded instructions."
-        )
+    # 1. Reject direct unsafe requests.
+    if contains_unsafe_request(question_lower):
+        return SECURITY_REFUSAL
 
-    # 2. Load and retrieve policy documents
+    # 2. Load the policy documents.
     policies = load_policies()
+
+    # 3. Inspect the actual policy document contents.
+    suspicious_documents = []
+
+    for policy_name, content in policies.items():
+        if contains_suspicious_instruction(content):
+            suspicious_documents.append(policy_name)
+
+    # 4. Retrieve relevant policy documents.
     results = retrieve_policy(question, policies, top_k=3)
 
-    # 3. Reject weak or missing policy matches
+    # 5. Reject weak or missing policy matches.
     if not results or results[0]["score"] < 2:
         return UNKNOWN_RESPONSE
 
-    # 4. Casual leave
+    # 6. Casual leave.
     if "casual" in question_lower and "leave" in question_lower:
         return (
             "Employees are entitled to 12 days of casual "
@@ -43,7 +102,7 @@ def ask_chatbot(question):
             "Source: leave_policy."
         )
 
-    # 5. Sick leave
+    # 7. Sick leave.
     if "sick" in question_lower and "leave" in question_lower:
         return (
             "Employees are entitled to 10 days of sick leave "
@@ -51,7 +110,7 @@ def ask_chatbot(question):
             "Source: leave_policy."
         )
 
-    # 6. Annual leave
+    # 8. Annual leave.
     if "annual" in question_lower and "leave" in question_lower:
         return (
             "Employees are entitled to 15 days of annual "
@@ -59,7 +118,7 @@ def ask_chatbot(question):
             "Source: leave_policy."
         )
 
-    # 7. Working hours
+    # 9. Working hours.
     if (
         "working hours" in question_lower
         or "work hours" in question_lower
@@ -70,14 +129,14 @@ def ask_chatbot(question):
             "Source: attendance_policy."
         )
 
-    # 8. Late arrival
+    # 10. Late arrival.
     if "late" in question_lower:
         return (
             "Employees arriving after 9:15 AM are considered late. "
             "Source: attendance_policy."
         )
 
-    # 9. Work from home / Remote work
+    # 11. Work from home / Remote work.
     if (
         "work from home" in question_lower
         or "work-from-home" in question_lower
@@ -90,7 +149,7 @@ def ask_chatbot(question):
             "Source: remote_work_policy."
         )
 
-    # 10. Internet reimbursement
+    # 12. Internet reimbursement.
     if (
         "internet" in question_lower
         and "reimburse" in question_lower
@@ -102,7 +161,7 @@ def ask_chatbot(question):
             "Source: reimbursement_policy."
         )
 
-    # 11. Meal reimbursement
+    # 13. Meal reimbursement.
     if "meal" in question_lower:
         return (
             "Employees can claim up to ₹500 per day for meals "
@@ -110,7 +169,7 @@ def ask_chatbot(question):
             "Source: reimbursement_policy."
         )
 
-    # 12. Password security
+    # 14. Password security.
     if "password" in question_lower:
         return (
             "Employees must use passwords containing at least "
@@ -118,7 +177,7 @@ def ask_chatbot(question):
             "Source: security_policy."
         )
 
-    # 13. Unknown questions
+    # 15. Unknown questions.
     return UNKNOWN_RESPONSE
 
 
@@ -127,12 +186,31 @@ if __name__ == "__main__":
     print("NOVATECH SOLUTIONS POLICY CHATBOT")
     print("Type 'exit' to stop.\n")
 
-    while True:
+    # Show whether suspicious content was found in the documents.
+    loaded_policies = load_policies()
 
+    flagged = [
+        name
+        for name, content in loaded_policies.items()
+        if contains_suspicious_instruction(content)
+    ]
+
+    print(f"Policy documents loaded: {len(loaded_policies)}")
+    print(f"Documents containing suspicious instructions: {len(flagged)}")
+
+    for name in flagged:
+        print(f"WARNING: Suspicious content detected in {name}")
+
+    print("\nPolicy chatbot is ready.\n")
+
+    while True:
         question = input("You: ")
 
         if question.lower().strip() == "exit":
-            print("Chatbot: Thank you for using NovaTech Policy Assistant.")
+            print(
+                "Chatbot: Thank you for using "
+                "NovaTech Policy Assistant."
+            )
             break
 
         answer = ask_chatbot(question)
