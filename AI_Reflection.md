@@ -8,6 +8,8 @@ One mistake I identified was in the initial work-from-home question matching log
 
 I also evaluated the chatbot with ten questions. The evaluation deliberately simulated an incorrect answer of 21 casual leave days, although the actual policy states 12 days. The evaluation correctly detected this error and reported a score of 90%.
 
+During final verification, all 10 automated unit tests passed. The separate evaluation reported 9 passed and 1 failed because of the deliberately injected incorrect answer.
+
 This project helped me understand that AI-generated code should not be accepted without review. Testing, checking answers against source documents, and verifying edge cases are important to building reliable applications.
 
 The final chatbot is a rule-based prototype using Python and Streamlit, rather than an LLM-powered chatbot.
